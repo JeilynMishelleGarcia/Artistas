@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
     Artista e;
     ArtistaController ec;
-    EditText codigo, nombre, nacionalidad, genero;
+    EditText nroid, nombre, nacionalidad, genero;
     Button agregar, cancelar, mostrar, eliminar;
 
     @Override
@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         cancelar = findViewById(R.id.btncancelar);
         mostrar = findViewById(R.id.btnlistado);
         eliminar = findViewById(R.id.btneliminar);
-        codigo = findViewById(R.id.edtcodigo);
+        nroid = findViewById(R.id.edtnro_id);
         nombre = findViewById(R.id.edtnombre);
         nacionalidad = findViewById(R.id.edtgen);
         genero = findViewById(R.id.edtgen);
@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     @Override
     public void onClick(View v) {
         if (v.getId() == R.id.btnguardar) {
-            if (TextUtils.isEmpty(codigo.getText().toString()) ||
+            if (TextUtils.isEmpty(nroid.getText().toString()) ||
                     TextUtils.isEmpty(nombre.getText().toString()) ||
                     TextUtils.isEmpty(nacionalidad.getText().toString()) ||
                     TextUtils.isEmpty(genero.getText().toString())) {
@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 Toast.makeText(this, "Los datos no pueden ser vacíos", Toast.LENGTH_LONG).show();
             } else {
                 e = new Artista(
-                        codigo.getText().toString(),
+                        nroid.getText().toString(),
                         nombre.getText().toString(),
                         nacionalidad.getText().toString(),
                         genero.getText().toString()
@@ -78,11 +78,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         }
 
         if (v.getId() == R.id.btneliminar) {
-            ec.eliminarArtista(codigo.getText().toString());
+            ec.eliminarArtista(nroid.getText().toString());
         }
 
         if (v.getId() == R.id.btncancelar) {
-            codigo.setText("");
+            nroid.setText("");
             nombre.setText("");
             nacionalidad.setText("");
             genero.setText("");

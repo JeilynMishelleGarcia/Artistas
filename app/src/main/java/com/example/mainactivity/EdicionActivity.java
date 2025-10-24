@@ -12,7 +12,7 @@ import android.widget.EditText;
 
 public class EdicionActivity extends AppCompatActivity {
 
-    EditText codigo, nombre, nacionalidad, genero;
+    EditText nroid, nombre, nacionalidad, genero;
     Button actualizar, eliminar;
 
     @Override
@@ -21,20 +21,20 @@ public class EdicionActivity extends AppCompatActivity {
         setContentView(R.layout.activity_edicion);
 
         Intent i = getIntent();
-        String cod = i.getStringExtra("codigo");
+        String id = i.getStringExtra("número id");
         String nom = i.getStringExtra("nombre");
         String nac = i.getStringExtra("nacionalidad");
         String gen = i.getStringExtra("genero");
 
-        codigo = findViewById(R.id.edtcod);
+        nroid = findViewById(R.id.edtnroid);
         nombre = findViewById(R.id.edtnom);
         nacionalidad = findViewById(R.id.edtnac);
         genero = findViewById(  R.id.edtgen);
         actualizar = findViewById(R.id.btnactualizar);
         eliminar = findViewById(R.id.btneliminar);
 
-        codigo.setText(cod);
-        codigo.setEnabled(false);
+        nroid.setText(id);
+        nroid.setEnabled(false);
         nombre.setText(nom);
         nacionalidad.setText(nac);
         genero.setText(gen);
@@ -47,7 +47,7 @@ public class EdicionActivity extends AppCompatActivity {
                 builder.setPositiveButton("SI", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         ArtistaController ec = new ArtistaController(getApplication());
-                        ec.eliminarArtista(codigo.getText().toString());
+                        ec.eliminarArtista(nroid.getText().toString());
                         Intent i = new Intent(getApplicationContext(), ListadoActivity.class);
                         startActivity(i);
                     }
@@ -55,12 +55,11 @@ public class EdicionActivity extends AppCompatActivity {
 
                 builder.setNegativeButton("NO", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
-                        // Cancelado
                     }
                 });
 
                 builder.setMessage("¿Está seguro de eliminar el registro?")
-                        .setTitle("CONFIRMACIÓN");
+                        .setTitle("Confirmación");
                 builder.show();
             }
         });
@@ -69,7 +68,7 @@ public class EdicionActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Artista e = new Artista(
-                        codigo.getText().toString(),
+                        nroid.getText().toString(),
                         nombre.getText().toString(),
                         nacionalidad.getText().toString(),
                         genero.getText().toString()

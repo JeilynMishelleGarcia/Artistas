@@ -32,7 +32,7 @@ public class ListadoActivity extends AppCompatActivity {
         listado.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                TextView cod = view.findViewById(R.id.txtcodigo);
+                TextView cod = view.findViewById(R.id.txtnroid);
                 TextView nombre = view.findViewById(R.id.txtnombre);
                 TextView nac = view.findViewById(R.id.txtnacionalidad);
                 TextView gen = view.findViewById(R.id.txtgenero);

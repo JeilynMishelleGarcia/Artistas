@@ -15,7 +15,7 @@
         android:textSize="22sp" />
 
     <EditText
-        android:id="@+id/edtcod"
+        android:id="@+id/edtnroid"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"

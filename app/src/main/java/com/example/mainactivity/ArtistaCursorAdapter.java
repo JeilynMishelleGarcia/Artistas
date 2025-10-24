@@ -15,24 +15,23 @@ public class ArtistaCursorAdapter extends CursorAdapter {
 
     @Override
     public View newView(Context context, Cursor cursor, ViewGroup parent) {
-        // Usa el mismo layout, solo que si lo renombras a fila_artista.xml, cambia aquí
         return LayoutInflater.from(context).inflate(R.layout.fila_artista, parent, false);
     }
 
     @Override
     public void bindView(View view, Context context, Cursor cursor) {
-        TextView cod = view.findViewById(R.id.txtcodigo);
+        TextView id = view.findViewById(R.id.txtnroid);
         TextView nom = view.findViewById(R.id.txtnombre);
             TextView nac = view.findViewById(R.id.txtnacionalidad);
         TextView gen = view.findViewById(R.id.txtgenero);
 
-        String codigo = cursor.getString(0);
+        String nroid = cursor.getString(0);
         String nombre = cursor.getString(1);
         String genero = cursor.getString(2);
         String nacionalidad = cursor.getString(3);
 
 
-        cod.setText(codigo);
+        id.setText(nroid);
         nom.setText(nombre);
         nac.setText(nacionalidad);
         gen.setText(genero);

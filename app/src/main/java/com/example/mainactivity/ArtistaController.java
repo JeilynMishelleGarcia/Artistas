@@ -18,7 +18,7 @@ public class ArtistaController {
     public void agregarArtista(Artista e) {
         try {
             ContentValues valores = new ContentValues();
-            valores.put(DefBD.col_id, e.getCodigo());
+            valores.put(DefBD.col_id, e.getNroid());
             valores.put(DefBD.col_nombre, e.getNombre());
             valores.put(DefBD.col_nacionalidad, e.getNacionalidad());
             valores.put(DefBD.col_genero, e.getGenero());
@@ -36,7 +36,7 @@ public class ArtistaController {
     }
 
     public boolean buscarArtista(Artista e) {
-        String args[] = new String[]{e.getCodigo()};
+        String args[] = new String[]{e.getNroid()};
         SQLiteDatabase sql1 = bd.getReadableDatabase();
         Cursor cur = sql1.query(DefBD.tabla_est, null, "NroId=?", args, null, null, null);
 
@@ -49,8 +49,8 @@ public class ArtistaController {
         }
     }
 
-    public boolean buscarArtista(String cod) {
-        String args[] = new String[]{cod};
+    public boolean buscarArtista(String nroid) {
+        String args[] = new String[]{nroid};
         SQLiteDatabase sql1 = bd.getReadableDatabase();
         Cursor cur = sql1.query(DefBD.tabla_est, null, "NroId=?", args, null, null, null);
 
@@ -85,10 +85,10 @@ public class ArtistaController {
         }
     }
 
-    public void eliminarArtista(String cod) {
+    public void eliminarArtista(String nroid) {
         try {
-            String[] args = {cod};
-            if (!buscarArtista(cod)) {
+            String[] args = {nroid};
+            if (!buscarArtista(nroid)) {
                 Toast.makeText(c, "Artista no existe", Toast.LENGTH_LONG).show();
             } else {
                 SQLiteDatabase sql = bd.getWritableDatabase();
@@ -103,7 +103,7 @@ public class ArtistaController {
     public void actualizarArtista(Artista e) {
         try {
             SQLiteDatabase sql = bd.getReadableDatabase();
-            String[] args = {e.getCodigo()};
+            String[] args = {e.getNroid()};
             ContentValues valores = new ContentValues();
             valores.put(DefBD.col_nombre, e.getNombre());
             valores.put(DefBD.col_nacionalidad, e.getNacionalidad());

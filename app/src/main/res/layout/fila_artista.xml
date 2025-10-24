@@ -18,12 +18,12 @@
             android:textSize="22sp" />
 
         <TextView
-            android:id="@+id/txtcodigo"
+            android:id="@+id/txtnroid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="0.5"
             android:text="TextView"
-            android:textColor="?android:attr/colorPressedHighlight"
+            android:textColor="#E947E6"
             android:textSize="24sp" />
     </LinearLayout>
 
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="0.5"
             android:text="TextView"
-            android:textColor="@android:color/holo_red_light"
+            android:textColor="#E947E6"
             android:textSize="20sp" />
     </LinearLayout>
 
@@ -69,7 +69,7 @@
             android:layout_height="match_parent"
             android:layout_weight="0.5"
             android:text="TextView"
-            android:textColor="#4CAF50"
+            android:textColor="#E947E6"
             android:textSize="20sp" />
     </LinearLayout>
 
@@ -85,12 +85,12 @@
         android:text="Nacionalidad:"
         android:textSize="20sp" />
 
-    <TextView
-        android:id="@+id/txtnacionalidad"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="TextView"
-        android:textColor="#0011FF"
-        android:textSize="20sp" />
+        <TextView
+            android:id="@+id/txtnacionalidad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TextView"
+            android:textColor="#E947E6"
+            android:textSize="20sp" />
     </LinearLayout>
 </LinearLayout>
